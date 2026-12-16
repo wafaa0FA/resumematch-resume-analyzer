@@ -1,0 +1,14 @@
+Senior Data Engineer
+
+We are looking for a data engineer to build reliable pipelines for our analytics platform.
+
+Requirements
+- 4+ years of experience with Python and SQL.
+- Hands-on experience with Airflow for orchestration and Spark for large-scale processing.
+- Experience with AWS, Docker and Kubernetes; Terraform is a plus.
+- Strong data modeling skills and experience building ETL pipelines.
+- Familiarity with Kafka for streaming data and Snowflake as a warehouse.
+- Good communication and the ability to mentor junior engineers.
+
+You will own pipeline reliability, improve data quality checks and partner with analysts.
+Pipeline monitoring and CI/CD experience are valued.

@@ -1,0 +1,10 @@
+Jordan Rivera - Data Engineer
+
+Summary
+Data engineer with 6 years of experience building ETL pipelines in Python and SQL.
+
+Experience
+- Designed Airflow DAGs orchestrating Spark jobs on AWS; reduced pipeline failures by 40%.
+- Containerized services with Docker, deployed on Kubernetes using Terraform and CI/CD pipelines.
+- Built streaming ingestion with Kafka into Snowflake; added data quality checks and pipeline monitoring.
+- Mentored three junior engineers and partnered with analysts on data modeling.

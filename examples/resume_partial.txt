@@ -1,0 +1,7 @@
+Sam Okafor - Backend Developer
+
+Experience
+- 5 years developing Python services and writing SQL for PostgreSQL databases.
+- Deployed applications with Docker on AWS.
+- Wrote nightly batch jobs and reports for the finance team.
+- Strong communication with product managers.
