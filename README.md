@@ -1,5 +1,7 @@
 # ResumeMatch — Resume vs Job Description Keyword Analyzer
 
+[![CI](https://github.com/wafaa0FA/resumematch-resume-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/wafaa0FA/resumematch-resume-analyzer/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
 Paste in a resume and a job description and see **which job keywords your resume covers, which it misses, and a keyword-coverage percentage**. Everything is local text processing: no AI model, no API, no upload.
 
 > **Not an ATS score.** Real applicant tracking systems differ and are proprietary. ResumeMatch reports a transparent text-overlap metric called *keyword coverage*. Only add keywords you can honestly support.
@@ -10,7 +12,7 @@ Paste in a resume and a job description and see **which job keywords your resume
 ## Install and run
 
 ```bash
-git clone <repo-url> && cd ResumeMatch
+git clone https://github.com/wafaa0FA/resumematch-resume-analyzer.git && cd resumematch-resume-analyzer
 python -m pip install -e .
 python -m resumematch demo
 ```
@@ -42,6 +44,26 @@ pip install -e ".[mcp]"
 resumematch-mcp --allow ~/Documents/applications
 ```
 Tools: `analyze_resume` (files inside allowed directories) and `analyze_text` (raw text, no file access). Read-only; nothing is written.
+
+### MCP client configuration
+Install the package with its MCP extra into the Python your client will use (`python -m pip install -e ".[mcp]"`), then register the server. `python -m resumematch.mcp_server` works on Windows, macOS and Linux without relying on PATH.
+
+**Claude Desktop** (`claude_desktop_config.json`):
+```json
+{
+  "mcpServers": {
+    "resumematch": {
+      "command": "python",
+      "args": ["-m", "resumematch.mcp_server", "--allow", "/path/to/folder"]
+    }
+  }
+}
+```
+**Claude Code:** `claude mcp add resumematch -- python -m resumematch.mcp_server --allow /path/to/folder`
+
+Any other stdio MCP client takes the same command and arguments. Use an absolute path to the right interpreter (for example your virtual environment's `python`) if `python` is not the one with ResumeMatch installed. `--allow` may be repeated; `RESUMEMATCH_ALLOWED_DIRS` (path-separator list) is an alternative. With no allowed directory the server refuses every path.
+
+**What was verified** (real stdio sessions, see `tests/test_mcp.py`): the server starts, tools are discovered, tools return structured results on the bundled sample data, paths outside the allowed directories are refused with a readable reason and no side effect. Both tools are read-only (`analyze_text` takes text directly and reads no files).
 
 ## Limitations (please read)
 - English only. The lexicon is technical/business oriented; terms outside it are only found if repeated, and repeated filler words can appear as noisy keywords (see the benchmark: precision on a stress test was about 36%).
