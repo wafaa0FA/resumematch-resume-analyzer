@@ -51,6 +51,7 @@ Tools: `analyze_resume` (files inside allowed directories) and `analyze_text` (r
 
 ## Tests and benchmark
 ```bash
+python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
 python -m pytest -q
 python benchmarks/bench.py 300 --write
 ```
